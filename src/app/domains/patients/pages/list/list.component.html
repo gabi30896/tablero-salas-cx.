@@ -17,23 +17,23 @@
     <swiper-slide *ngFor="let slide of slides; index as slideIndex">
       <div class="flex h-auto">
         <div class="w-1/2 border">
-          <app-patient *ngFor="let row of rows; index as i"
-            name={{arrayPatients[slideIndex][i].firstname}}
-            middlename={{arrayPatients[slideIndex][i].middlename}}
-            lastname={{arrayPatients[slideIndex][i].lastname}}
-            secondlastname={{arrayPatients[slideIndex][i].secondlastname}}
-            status={{arrayPatients[slideIndex][i].status}}
-            statusdescription={{arrayPatients[slideIndex][i].statusdescription}}
+          <app-patient *ngFor="let row of rows; index as indexPatient"
+            name={{arrayPatients[slideIndex][indexPatient].firstname}}
+            middlename={{arrayPatients[slideIndex][indexPatient].middlename}}
+            lastname={{arrayPatients[slideIndex][indexPatient].lastname}}
+            secondlastname={{arrayPatients[slideIndex][indexPatient].secondlastname}}
+            status={{arrayPatients[slideIndex][indexPatient].status}}
+            statusdescription={{arrayPatients[slideIndex][indexPatient].statusdescription}}
           />
         </div>
       <div class="w-1/2 border">
-        <app-patient *ngFor="let row of rows; index as i"
-        name={{arrayPatients[slideIndex][i+8].firstname}}
-        middlename={{arrayPatients[slideIndex][i+8].middlename}}
-        lastname={{arrayPatients[slideIndex][i+8].lastname}}
-        secondlastname={{arrayPatients[slideIndex][i+8].secondlastname}}
-        status={{arrayPatients[slideIndex][i].status}}
-        statusdescription={{arrayPatients[slideIndex][i+8].statusdescription}}
+        <app-patient *ngFor="let row of rows; index as indexPatient"
+        name={{arrayPatients[slideIndex][indexPatient+rowsPatient()].firstname}}
+        middlename={{arrayPatients[slideIndex][indexPatient+rowsPatient()].middlename}}
+        lastname={{arrayPatients[slideIndex][indexPatient+rowsPatient()].lastname}}
+        secondlastname={{arrayPatients[slideIndex][indexPatient+rowsPatient()].secondlastname}}
+        status={{arrayPatients[slideIndex][indexPatient+rowsPatient()].status}}
+        statusdescription={{arrayPatients[slideIndex][indexPatient+rowsPatient()].statusdescription}}
        />
       </div>
       </div>

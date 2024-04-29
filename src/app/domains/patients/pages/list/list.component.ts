@@ -33,7 +33,8 @@ export class ListComponent {
   // patients4 = signal<Patient[]>([]);
   slides: number[]= new Array(1);
   colums: number[]=new Array(2)
-  rows: number[]= new Array()
+  rows: number[]= new Array(9)
+  rowsPatient = signal(9)
 
 
 
@@ -80,7 +81,7 @@ export class ListComponent {
           // console.log('Slide index', subArrayIndex)
           this.arrayPatients[subArrayIndex].push(patient);
           // console.log('index:',subArrayIndex,index)
-          console.log('Patients:' ,this.arrayPatients);
+          //console.log('Patients:' ,this.arrayPatients[subArrayIndex][index]);
       });
       }
       ,
