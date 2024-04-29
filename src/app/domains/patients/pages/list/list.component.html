@@ -1,0 +1,51 @@
+<div class="flex relative h-16 items-left justify-between">
+  <app-header></app-header>
+</div>
+<div>
+  <swiper-container
+    class="mySwiper"
+    pagination="true"
+    pagination-clickable="false"
+    navigation="false"
+    space-between="30"
+    centered-slides="true"
+    autoplay-delay="15000"
+    autoplay-disable-on-interaction="false"
+    speed="1700"
+    loop="true"
+  >
+    <swiper-slide *ngFor="let slide of slides; index as slideIndex">
+      <div class="flex h-auto">
+        <div class="w-1/2 border">
+          <app-patient *ngFor="let row of rows; index as i"
+            name={{arrayPatients[slideIndex][i].firstname}}
+            middlename={{arrayPatients[slideIndex][i].middlename}}
+            lastname={{arrayPatients[slideIndex][i].lastname}}
+            secondlastname={{arrayPatients[slideIndex][i].secondlastname}}
+            status={{arrayPatients[slideIndex][i].status}}
+            statusdescription={{arrayPatients[slideIndex][i].statusdescription}}
+          />
+        </div>
+      <div class="w-1/2 border">
+        <app-patient *ngFor="let row of rows; index as i"
+        name={{arrayPatients[slideIndex][i+8].firstname}}
+        middlename={{arrayPatients[slideIndex][i+8].middlename}}
+        lastname={{arrayPatients[slideIndex][i+8].lastname}}
+        secondlastname={{arrayPatients[slideIndex][i+8].secondlastname}}
+        status={{arrayPatients[slideIndex][i].status}}
+        statusdescription={{arrayPatients[slideIndex][i+8].statusdescription}}
+       />
+      </div>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</div>
+
+  <app-footer
+  headquarter="Hospital Universitario Mayor
+  Calle 24 # 29-45
+  Bogotá, Colombia"
+  phone="5600520"
+  contactEmail="notificaciones">
+</app-footer>
+

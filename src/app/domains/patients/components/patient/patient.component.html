@@ -1,0 +1,68 @@
+<div class="m-1 bg-gray-200 border border-gray-500 rounded-lg button divide-y">
+  <div class="m-2">
+    <div class="flex flex-col lg:flex-row">
+      <!-- First column -->
+      <div class="w-1/2  m-2 flex min-w-0 gap-x-4">
+          <div class="flex carousel-item min-w-0 gap-x-4" [ngSwitch]="status"> 
+            <img
+            *ngSwitchCase="'QX'"
+            class="h-16 w-16 flex-none bg-gray-50"
+            src="../assets/surgery-room.png"
+            alt=""
+          />
+          <img
+            *ngSwitchCase="'PP'"
+            class="h-16 w-16 flex-none bg-gray-50"
+            src="../assets/prep.png"
+            alt=""
+          />
+          <img
+            *ngSwitchCase="'IR'"
+            class="h-16 w-16 flex-none bg-gray-50"
+            src="../assets/recovery.png"
+            alt=""
+          />
+          <img
+            *ngSwitchCase="'TE'"
+            class="h-16 w-16 flex-none bg-gray-50"
+            src="../assets/patient-out.png"
+            alt=""
+          />
+          <img
+            *ngSwitchDefault
+            class="h-16 w-16 flex-none bg-gray-50"
+            src="../assets/waiting.png"
+            alt=""
+          />
+              <div class="min-w-0 flex-auto">
+                <p class="mt-1 text-3xl font-semibold  leading-6 text-gray-900">{{lastname}} {{secondlastname}}</p>
+                <p class="mt-1 truncate text-2xl justify-left leading-5 text-gray-500">{{name}} {{middlename}}</p>
+              </div>
+            </div>
+      </div>
+      <!-- Second column -->
+      <div class="w-full lg:w-1/2 ">
+        <div class="w-1/2 m-2 shrink-0 flex sm:items-start" *ngIf="statusdescription !== null">
+            <div  class=" flex items-center "  [ngSwitch]="status">
+                <div class="flex-none rounded-full bg-blue-500/20 p-1.5" *ngSwitchCase="'QX'" >
+                  <div class="h-2 w-2 rounded-full bg-blue-500"></div>
+                </div>
+                <div class="flex-none rounded-full bg-yellow-500/20 p-1.5" *ngSwitchCase="'PP'" >
+                  <div class="h-2 w-2 rounded-full bg-yellow-500"></div>
+                </div>
+                <div class="flex-none rounded-full bg-orange-500/20 p-1.5" *ngSwitchCase="'IR'" >
+                  <div class="h-2 w-2 rounded-full bg-orange-500"></div>
+                </div>
+                <div class="flex-none rounded-full bg-green-500/20 p-1.5" *ngSwitchCase="'TE'" >
+                  <div class="h-2 w-2 rounded-full bg-green-500"></div>
+                </div>
+                <p class=" text-2xl font-bold leading-6 text-gray-600"> {{statusdescription}}</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
