@@ -10,8 +10,7 @@ import { PatientComponent } from './../../components/patient/patient.component'
 import { HeaderComponent } from '../../../shared/components/header/header.component';
 import { FooterComponent } from '../../../shared/components/footer/footer.component';
 import { Patient } from '../../models/patient.model';
-import { Subscription, filter, interval } from 'rxjs';
-import { bufferCount } from 'rxjs';
+import { Subscription, interval } from 'rxjs';
 import { Router } from '@angular/router';
 import { PatientService } from '../../services/patient.service';
 
@@ -28,9 +27,6 @@ import { PatientService } from '../../services/patient.service';
 })
 export class ListComponent {
   public arrayPatients: Patient[][] = [[],[]];
-  // patients2 = signal<Patient[]>([]);
-  // patients3 = signal<Patient[]>([]);
-  // patients4 = signal<Patient[]>([]);
   slides: number[]= new Array(1);
   colums: number[]=new Array(2)
   rows: number[]= new Array(9)
@@ -49,9 +45,6 @@ export class ListComponent {
       });
     });
    }
-
- 
-
    reloadPage(time: number): void {
     // Utilizar interval de RxJS para recargar cada cierto tiempo
     interval(time).subscribe(() => {
@@ -81,6 +74,7 @@ export class ListComponent {
           // console.log('Slide index', subArrayIndex)
           this.arrayPatients[subArrayIndex].push(patient);
           // console.log('index:',subArrayIndex,index)
+           console.log(patient)
           //console.log('Patients:' ,this.arrayPatients[subArrayIndex][index]);
       });
       }
