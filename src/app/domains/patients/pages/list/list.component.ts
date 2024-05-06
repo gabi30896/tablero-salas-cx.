@@ -22,8 +22,8 @@ import { PatientService } from '../../services/patient.service';
   selector: 'app-list',
   standalone: true,
   imports: [ PatientComponent, HeaderComponent,FooterComponent, CommonModule ],
-  templateUrl: './list.component.html',
-  styleUrl: './list.component.css',
+  templateUrl: 'list.component.html',
+  styleUrl: 'list.component.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ListComponent {
