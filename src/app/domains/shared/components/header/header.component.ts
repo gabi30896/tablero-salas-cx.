@@ -9,9 +9,6 @@ import { Component } from '@angular/core';
 })
 export class HeaderComponent {
   today = this.getDate()
-  ngOnChange(){
-    
-}
 
 
 private getDate(): string {

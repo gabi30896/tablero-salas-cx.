@@ -1,7 +1,5 @@
-<div class="flex relative h-16 items-left justify-between">
-  <app-header></app-header>
-</div>
-<div>
+<app-header class="absolute top-0 left-0 right-0  bg-gray-800 text-white"></app-header>
+<div class="mt-16">
   <swiper-container
     class="mySwiper"
     pagination="true"
@@ -16,24 +14,24 @@
   >
     <swiper-slide *ngFor="let slide of slides; index as slideIndex">
       <div class="flex h-auto">
-        <div class="w-1/2 border">
+        <div class="w-1/2 border" *ngIf="matrixPatients.length !=0">
           <app-patient *ngFor="let row of rows; index as indexPatient"
-            name={{arrayPatients[slideIndex][indexPatient].firstname}}
-            middlename={{arrayPatients[slideIndex][indexPatient].middlename}}
-            lastname={{arrayPatients[slideIndex][indexPatient].lastname}}
-            secondlastname={{arrayPatients[slideIndex][indexPatient].secondlastname}}
-            status={{arrayPatients[slideIndex][indexPatient].status}}
-            statusdescription={{arrayPatients[slideIndex][indexPatient].statusdescription}}
+            name={{matrixPatients[slideIndex][indexPatient].firstname}}
+            middlename={{matrixPatients[slideIndex][indexPatient].middlename}}
+            lastname={{matrixPatients[slideIndex][indexPatient].lastname}}
+            secondlastname={{matrixPatients[slideIndex][indexPatient].secondlastname}}
+            status={{matrixPatients[slideIndex][indexPatient].status}}
+            statusdescription={{matrixPatients[slideIndex][indexPatient].statusdescription}}
           />
         </div>
-      <div class="w-1/2 border">
+      <div class="w-1/2 border " *ngIf="colums.length ==2">
         <app-patient *ngFor="let row of rows; index as indexPatient"
-        name={{arrayPatients[slideIndex][indexPatient+rowsPatient()].firstname}}
-        middlename={{arrayPatients[slideIndex][indexPatient+rowsPatient()].middlename}}
-        lastname={{arrayPatients[slideIndex][indexPatient+rowsPatient()].lastname}}
-        secondlastname={{arrayPatients[slideIndex][indexPatient+rowsPatient()].secondlastname}}
-        status={{arrayPatients[slideIndex][indexPatient+rowsPatient()].status}}
-        statusdescription={{arrayPatients[slideIndex][indexPatient+rowsPatient()].statusdescription}}
+            name={{matrixPatients[slideIndex][indexPatient+rowsPatient()].firstname}}
+            middlename={{matrixPatients[slideIndex][indexPatient+rowsPatient()].middlename}}
+            lastname={{matrixPatients[slideIndex][indexPatient+rowsPatient()].lastname}}
+            secondlastname={{matrixPatients[slideIndex][indexPatient+rowsPatient()].secondlastname}}
+            status={{matrixPatients[slideIndex][indexPatient+rowsPatient()].status}}
+            statusdescription={{matrixPatients[slideIndex][indexPatient+rowsPatient()].statusdescription}}
        />
       </div>
       </div>
