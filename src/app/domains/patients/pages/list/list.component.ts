@@ -58,41 +58,38 @@ export class ListComponent {
   ngOnInit(): void {
     this.reloadPage(300000);
     this.patientService.getPatients('01').then((patients) => {
+      console.log('List of Patients', patients);
 
       if (patients.length > 0) {
       const totalPatients = patients.length;
       const qtyColums = 2;
       const qtyxColums = 9;
       // const decoder = new TextDecoder('utf-8');
-      console.log('Total Patients for this request =', totalPatients);
+      //console.log('Total Patients for this request =', totalPatients);
       const qtySlides = Math.ceil(totalPatients / (qtyColums * qtyxColums));
       //console.log('Total Slides for this request =', qtySlides);
       for (let index = 0; index < qtySlides; index++) {
         this.slides.push(index)
       }
-      console.log('Length for slides array', this.slides.length);
+      //console.log('Length for slides array', this.slides.length);
       for (let index = 0; index < qtyColums; index++) {
         //this.slides.push(index)
         this.colums.push(index)
       }
-      console.log('Length for colums array', this.colums.length);
+      //console.log('Length for colums array', this.colums.length);
       for (let index = 0; index < qtyxColums; index++) {
         this.rows.push(index)
       }
-      console.log('Length for rows array', this.rows.length);
+      //console.log('Length for rows array', this.rows.length);
       patients.forEach((patient, index) => {
         patient.statusdescription = patient.statusdescription.toUpperCase();
-        const subArrayIndex =
+        let subArrayIndex =
           Math.floor(index / (qtyColums * qtyxColums)) % qtySlides;
+          console.log('result of subarray index',subArrayIndex)
         this.matrixPatients[subArrayIndex].push(patient);
-        console.log('index:',subArrayIndex,index)
+        console.log('Matrix Patients',this.matrixPatients)
         //console.log(patient)
-        console.log(
-          'Patients in position ' + subArrayIndex + '' + index,
-          this.matrixPatients[subArrayIndex][index]
-        );
       });
-      console.log('List of Patients', patients);
         
       }
       else{
