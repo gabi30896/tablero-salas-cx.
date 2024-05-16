@@ -1,7 +1,7 @@
 <app-header></app-header>
-<img src="assets/waterMark.jpg" alt="">
-<div class="mt-24 bg-cover bg-center h-64 rounded-md" >
-  <swiper-container
+<div class="bg-cover bg-center h-screen" style="background-image: url('assets/waterMark.jpg')" >
+  <div class="mt-24 bg-cover bg-center h-64 rounded-md " >
+    <swiper-container
     class="mySwiper"
     pagination="true"
     pagination-clickable="false"
@@ -12,37 +12,38 @@
     autoplay-disable-on-interaction="false"
     speed="1700"
     loop="true"
-  >
+    >
     <swiper-slide *ngFor="let slide of slides; index as slideIndex">
       <div class="flex h-auto">
         <div class="w-1/2 border" *ngIf="matrixPatients[slideIndex] !=null">
           <app-patient *ngFor="let row of rows; index as indexPatient"
-            name={{matrixPatients[slideIndex][indexPatient].firstname}}
+          name={{matrixPatients[slideIndex][indexPatient].firstname}}
             middlename={{matrixPatients[slideIndex][indexPatient].middlename}}
             lastname={{matrixPatients[slideIndex][indexPatient].lastname}}
             secondlastname={{matrixPatients[slideIndex][indexPatient].secondlastname}}
             status={{matrixPatients[slideIndex][indexPatient].status}}
             statusdescription={{matrixPatients[slideIndex][indexPatient].statusdescription}}
-          />
-        </div>
-      <div class="w-1/2 border " *ngIf="matrixPatients[slideIndex].length > 9">
-        <app-patient *ngFor="let row of rows; index as indexPatient"
+            />
+          </div>
+          <div class="w-1/2 border " *ngIf="matrixPatients[slideIndex].length > 9">
+            <app-patient *ngFor="let row of rows; index as indexPatient"
             name={{matrixPatients[slideIndex][indexPatient+rowsPatient()].firstname}}
             middlename={{matrixPatients[slideIndex][indexPatient+rowsPatient()].middlename}}
             lastname={{matrixPatients[slideIndex][indexPatient+rowsPatient()].lastname}}
             secondlastname={{matrixPatients[slideIndex][indexPatient+rowsPatient()].secondlastname}}
             status={{matrixPatients[slideIndex][indexPatient+rowsPatient()].status}}
             statusdescription={{matrixPatients[slideIndex][indexPatient+rowsPatient()].statusdescription}}
-       />
-      </div>
+            />
+          </div>
       </div>
     </swiper-slide>
   </swiper-container>
 </div>
 
+</div>
 <app-footer
-  headquarter="Hospital Universitario Mayor
-  Calle 24 # 29-45
+headquarter="Hospital Universitario Mayor
+Calle 24 # 29-45
   Bogotá, Colombia"
   phone="5600520"
   contactEmail="notificaciones">
