@@ -17,7 +17,7 @@
       <div class="flex h-auto">
         <div class="w-1/2 border" *ngIf="matrixPatients[slideIndex] !=null">
           <app-patient *ngFor="let row of rows; index as indexPatient"
-          name={{matrixPatients[slideIndex][indexPatient].firstname}}
+            name={{matrixPatients[slideIndex][indexPatient].firstname}}
             middlename={{matrixPatients[slideIndex][indexPatient].middlename}}
             lastname={{matrixPatients[slideIndex][indexPatient].lastname}}
             secondlastname={{matrixPatients[slideIndex][indexPatient].secondlastname}}
