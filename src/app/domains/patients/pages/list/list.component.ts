@@ -30,7 +30,7 @@ import { PatientService } from '../../services/patient.service';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ListComponent {
-  matrixPatients: Patient[][] = [[],[]];
+  matrixPatients: Patient[][] = [];
   slides: number[] = new Array();
   colums: number[] = new Array();
   rows: number[] = new Array();
@@ -62,35 +62,32 @@ export class ListComponent {
 
       if (patients.length > 0) {
       const totalPatients = patients.length;
-      const qtyColums = 2;
+      const qtyColums = 1;
       const qtyxColums = 9;
-      // const decoder = new TextDecoder('utf-8');
       //console.log('Total Patients for this request =', totalPatients);
       const qtySlides = Math.ceil(totalPatients / (qtyColums * qtyxColums));
       //console.log('Total Slides for this request =', qtySlides);
       for (let index = 0; index < qtySlides; index++) {
         this.slides.push(index)
       }
-      //console.log('Length for slides array', this.slides.length);
+      //console.log('Length for Colums array', this.slides.length);
       for (let index = 0; index < qtyColums; index++) {
         //this.slides.push(index)
         this.colums.push(index)
       }
-      //console.log('Length for colums array', this.colums.length);
+      //console.log('Length for QuantityxColums array', this.colums.length);
       for (let index = 0; index < qtyxColums; index++) {
         this.rows.push(index)
       }
       //console.log('Length for rows array', this.rows.length);
-      patients.forEach((patient, index) => {
-        patient.statusdescription = patient.statusdescription.toUpperCase();
-        let subArrayIndex =
-          Math.floor(index / (qtyColums * qtyxColums)) % qtySlides;
-          console.log('result of subarray index',subArrayIndex)
-        this.matrixPatients[subArrayIndex].push(patient);
-        console.log('Matrix Patients',this.matrixPatients)
-        //console.log(patient)
-      });
-        
+      // patients.forEach((patient, index) => {
+        //patient.statusdescription = patient.statusdescription.toUpperCase();
+        for (let i = 0; i < patients.length; i += qtyxColums) {
+          let segmentPatients: Patient[] = patients.slice(i, i + qtyxColums);
+          console.log('Patient Segment', segmentPatients)
+          this.matrixPatients.push(segmentPatients);
+      } 
+      console.log('Matrix Patient', this.matrixPatients)
       }
       else{
        this.message = signal('No Hay Pacientes en Cirugia')
@@ -98,6 +95,11 @@ export class ListComponent {
     }).catch((error)=>{
       console.log('Catch error', error)
     });
+
+
+
+
+    
   }
   
 
