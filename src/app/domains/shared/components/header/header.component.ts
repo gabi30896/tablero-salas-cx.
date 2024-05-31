@@ -7,9 +7,10 @@ import { Component } from '@angular/core';
   templateUrl: 'header.component.html',
   styleUrl: 'header.component.css'
 })
-export class HeaderComponent {
+export class HeaderComponent  {
   today = this.getDate()
 
+  
 
 private getDate(): string {
   const date = new Date();
@@ -18,6 +19,7 @@ private getDate(): string {
   const year = date.getFullYear(); // Obtiene el año
   const hours = ('0' + date.getHours()).slice(-2); // Obtiene las horas y añade un cero al principio si es necesario
   const minutes = ('0' + date.getMinutes()).slice(-2); // Obtiene los minutos y añade un cero al principio si es necesario
+  
 
   return `${day}/${moth}/${year} ${hours}:${minutes}`; // Retorna la fecha y hora formateadas
 }
