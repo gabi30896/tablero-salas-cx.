@@ -1,11 +1,16 @@
 import { Routes } from '@angular/router';
 
-import { ListComponent } from './domains/patients/pages/list/list.component';
+import { MayorComponent } from './domains/patients/pages/list/mayor/mayor.component';
+import { BarriosunidosComponent } from './domains/patients/pages/list/barriosunidos/barriosunidos.component';
 
 
 export const routes: Routes = [
     {
-        path: '',
-        component: ListComponent
+        path: 'mayor',
+        component: MayorComponent
+    },
+    {
+        path: 'barriosunidos',
+        component: BarriosunidosComponent
     },
 ];

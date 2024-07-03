@@ -1,0 +1,39 @@
+<app-header></app-header>
+<div >
+  <div class="mt-24 bg-cover bg-center h-64 rounded-md " >
+    <swiper-container
+    class="mySwiper"
+    pagination="true"
+    pagination-clickable="false"
+    navigation="false"
+    space-between="30"
+    centered-slides="true"
+    autoplay-delay="15000"
+    autoplay-disable-on-interaction="false"
+    speed="1700"
+    loop="true"
+    >
+    <swiper-slide *ngFor="let slide of slides; index as slideIndex">
+        <div class="border" *ngIf="matrixPatients[slideIndex] !=null">
+          <app-patient *ngFor="let row of matrixPatients[slideIndex]; index as indexPatient"
+            name={{matrixPatients[slideIndex][indexPatient].firstname}}
+            middlename={{matrixPatients[slideIndex][indexPatient].middlename}}
+            lastname={{matrixPatients[slideIndex][indexPatient].lastname}}
+            secondlastname={{matrixPatients[slideIndex][indexPatient].secondlastname}}
+            status={{matrixPatients[slideIndex][indexPatient].status}}
+            statusdescription={{matrixPatients[slideIndex][indexPatient].statusdescription}}
+            />
+          </div>
+    </swiper-slide>
+  </swiper-container>
+</div>
+</div>
+<app-footer
+headquarter="Hospital Universitario Barrios Unidos
+Calle 66ª # 52-25
+Bogotá, Colombia"
+  phone="5600520"
+  contactEmail="notificaciones">
+</app-footer>
+
+

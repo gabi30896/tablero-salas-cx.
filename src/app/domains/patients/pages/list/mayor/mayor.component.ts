@@ -11,13 +11,13 @@ import { register } from 'swiper/element/bundle';
 register();
 
 //-------------PAGES-------------------------
-import { PatientComponent } from './../../components/patient/patient.component';
-import { HeaderComponent } from '../../../shared/components/header/header.component';
-import { FooterComponent } from '../../../shared/components/footer/footer.component';
-import { Patient } from '../../models/patient.model';
+import { PatientComponent } from '../../../components/patient/patient.component';
+import { HeaderComponent } from '../../../../shared/components/header/header.component';
+import { FooterComponent } from '../../../../shared/components/footer/footer.component';
+import { Patient } from '../../../models/patient.model';
 import { Subscription, interval } from 'rxjs';
 import { Router } from '@angular/router';
-import { PatientService } from '../../services/patient.service';
+import { PatientService } from '../../../services/patient.service';
 
 //--------------MODELS-------------------------------
 
@@ -25,11 +25,11 @@ import { PatientService } from '../../services/patient.service';
   selector: 'app-list',
   standalone: true,
   imports: [ PatientComponent, HeaderComponent,FooterComponent, CommonModule ],
-  templateUrl: 'list.component.html',
-  styleUrl: 'list.component.css',
+  templateUrl: 'mayor.component.html',
+  styleUrl: 'mayor.component.css',
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
-export class ListComponent {
+export class MayorComponent {
   matrixPatients: Patient[][] = [];
   slides: number[] = new Array();
   colums: number[] = new Array();
@@ -42,7 +42,7 @@ export class ListComponent {
 
   constructor(private router: Router) {
     this.subscription = interval(3000).subscribe(() => {
-      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+      this.router.navigateByUrl('/mayor', { skipLocationChange: true }).then(() => {
         this.router.navigate([this.router.url]);
       });
     });

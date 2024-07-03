@@ -20,7 +20,7 @@ export class PatientService {
 
 
     //USE THIS SECTION TO TEST IN LOCAL ENV
-    // const patientList = firstValueFrom( this.http.get<Patient[]>(`http://localhost:3005/medical-orders/qx/patientlist/${headquarters}`));
+    //return await firstValueFrom( this.http.get<Patient[]>(`http://localhost:3005/medical-orders/qx/patientlist/${headquarters}`));
     // console.log('Datos traidos:', patientList)
     // return  patientList
    

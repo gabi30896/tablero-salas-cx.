@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ListComponent } from '../../pages/list/list.component';
 import { CommonModule } from '@angular/common';
 
 @Component({
