@@ -6,8 +6,8 @@ import { BarriosunidosComponent } from './domains/patients/pages/list/barriosuni
 
 export const routes: Routes = [
     {
-        path: 'mayor',
-        component: MayorComponent
+       path: 'mayor',
+       component: MayorComponent
     },
     {
         path: 'barriosunidos',
