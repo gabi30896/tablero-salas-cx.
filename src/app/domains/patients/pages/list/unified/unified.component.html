@@ -1,0 +1,76 @@
+﻿<app-header></app-header>
+
+<div>
+  <!-- ========== SEDE MAYOR - NORTE ========== -->
+  <div class="mt-20 bg-cover bg-center rounded-md">
+    <div class="sede-title">
+      <h2>🏥 Sede Mayor - Norte</h2>
+    </div>
+    <swiper-container
+      class="mySwiper"
+      pagination="true"
+      pagination-clickable="false"
+      navigation="false"
+      space-between="30"
+      centered-slides="true"
+      autoplay-delay="15000"
+      autoplay-disable-on-interaction="false"
+      speed="1700"
+      loop="true">
+      
+      <swiper-slide *ngFor="let slide of slidesNorte; index as slideIndex">
+        <div class="border" *ngIf="matrixPatientsNorte[slideIndex] !=null">
+          <app-patient *ngFor="let row of matrixPatientsNorte[slideIndex]; index as indexPatient"
+            name={{matrixPatientsNorte[slideIndex][indexPatient].firstname}}
+            middlename={{matrixPatientsNorte[slideIndex][indexPatient].middlename}}
+            lastname={{matrixPatientsNorte[slideIndex][indexPatient].lastname}}
+            secondlastname={{matrixPatientsNorte[slideIndex][indexPatient].secondlastname}}
+            status={{matrixPatientsNorte[slideIndex][indexPatient].status}}
+            statusdescription={{matrixPatientsNorte[slideIndex][indexPatient].statusdescription}}>
+          </app-patient>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <!-- ========== SEPARADOR ========== -->
+  <hr style="margin: 30px 20px; border: 2px solid #e0e0e0;">
+
+  <!-- ========== SEDE BARRIOS UNIDOS - SUR ========== -->
+  <div class="bg-cover bg-center rounded-md">
+    <div class="sede-title">
+      <h2>🏥 Sede Barrios Unidos - Sur</h2>
+    </div>
+    <swiper-container
+      class="mySwiper"
+      pagination="true"
+      pagination-clickable="false"
+      navigation="false"
+      space-between="30"
+      centered-slides="true"
+      autoplay-delay="15000"
+      autoplay-disable-on-interaction="false"
+      speed="1700"
+      loop="true">
+      
+      <swiper-slide *ngFor="let slide of slidesSur; index as slideIndex">
+        <div class="border" *ngIf="matrixPatientsSur[slideIndex] !=null">
+          <app-patient *ngFor="let row of matrixPatientsSur[slideIndex]; index as indexPatient"
+            name={{matrixPatientsSur[slideIndex][indexPatient].firstname}}
+            middlename={{matrixPatientsSur[slideIndex][indexPatient].middlename}}
+            lastname={{matrixPatientsSur[slideIndex][indexPatient].lastname}}
+            secondlastname={{matrixPatientsSur[slideIndex][indexPatient].secondlastname}}
+            status={{matrixPatientsSur[slideIndex][indexPatient].status}}
+            statusdescription={{matrixPatientsSur[slideIndex][indexPatient].statusdescription}}>
+          </app-patient>
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+</div>
+
+<app-footer 
+  headquarter="Hospital Mederi - Todas las Sedes" 
+  phone="5600520" 
+  contactEmail="notificaciones@mederi.com.co">
+</app-footer>
